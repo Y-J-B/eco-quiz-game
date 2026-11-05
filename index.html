@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e2">
+  <meta name="description" content="垃圾分类小能手——互动垃圾分类小游戏。认识四色垃圾桶，在趣味答题中学习垃圾分类。">
+  <title>垃圾分类小能手——互动垃圾分类小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="knowledge.css">
+</head>
+<body>
+  <!-- 背景装饰：虚线圆环与手绘感叶片 -->
+  <div class="bg-deco" aria-hidden="true">
+    <span class="deco-ring"></span>
+    <span class="deco-leaf deco-leaf--1"></span>
+    <span class="deco-leaf deco-leaf--2"></span>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header id="home" class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#home" aria-label="垃圾分类小能手首页">
+        <span class="brand__mark" aria-hidden="true">♻</span>
+        <span class="brand__text">
+          <strong>垃圾分类小能手</strong>
+          <small>Garbage Sorting Game</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a class="main-nav__link is-active" href="#home" aria-current="page">首页</a>
+        <a class="main-nav__link" href="#rules">游戏介绍</a>
+        <a class="main-nav__link" href="#knowledge-screen">环保知识</a>
+      </nav>
+
+      <div class="task-ticket">
+        <span class="task-ticket__dot" aria-hidden="true"></span>
+        <span>今日任务 · 给 <b data-total-questions>24</b> 件垃圾找对家</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ==================== 首页 ==================== -->
+    <section id="home-screen" class="screen is-active">
+      <div class="home">
+        <!-- 左侧主视觉与开始入口 -->
+        <div class="home__intro">
+          <p class="kicker"><span>GO GREEN</span><i aria-hidden="true"></i>互动垃圾分类小游戏</p>
+
+          <h1 class="hero-title">
+            <span class="hero-title__top">垃圾分类</span>
+            <span class="hero-title__bottom">
+              小能手
+              <span class="hero-title__leaf" aria-hidden="true"></span>
+            </span>
+          </h1>
+
+          <p class="hero-desc">
+            动动手指，把每一件垃圾送回正确的“家”。<br>
+            认识四色垃圾桶，成为守护地球的<strong>分类小高手</strong>。
+          </p>
+
+          <div class="hero-actions">
+            <button id="start-btn" class="btn-start" type="button">
+              <span>开始游戏</span>
+              <span class="btn-start__arrow" aria-hidden="true">→</span>
+            </button>
+            <div class="quiz-stamp" aria-hidden="true">
+              <span class="quiz-stamp__num" data-total-questions>24</span>
+              <span class="quiz-stamp__label">道趣味题</span>
+            </div>
+          </div>
+
+          <p class="hero-note">每题 10 分 · 满分 <span data-max-score>240</span> 分 · 不限时间</p>
+        </div>
+
+        <!-- 右侧游戏规则便签 -->
+        <aside id="rules" class="rules-note" aria-labelledby="rules-title">
+          <span class="tape" aria-hidden="true"></span>
+
+          <div class="rules-note__meta">
+            <span class="rules-note__no">NO.01</span>
+            <span class="rules-note__en">HOW TO PLAY</span>
+          </div>
+
+          <h2 id="rules-title" class="rules-note__title">游戏规则</h2>
+
+          <ol class="rules-list">
+            <li>
+              <span class="rules-list__num">01</span>
+              <p>屏幕会出现一种垃圾，先看清它的名字。</p>
+            </li>
+            <li>
+              <span class="rules-list__num">02</span>
+              <p>从四个垃圾桶中，选择正确的分类。</p>
+            </li>
+            <li>
+              <span class="rules-list__num">03</span>
+              <p>答对得 10 分，答错会告诉你正确答案。</p>
+            </li>
+            <li>
+              <span class="rules-list__num">04</span>
+              <p>完成全部题目，查看得分和专属评价。</p>
+            </li>
+          </ol>
+
+          <p class="rules-note__scribble">“答错也没关系，记住答案就是进步。”</p>
+
+          <div class="rules-note__footer">
+            <span aria-hidden="true">♻</span>
+            <span>LET'S SORT IT OUT</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 四色垃圾桶知识区 -->
+      <section id="knowledge" class="bins-guide" aria-labelledby="bins-title">
+        <div class="bins-guide__head">
+          <h2 id="bins-title">四色分类，一眼分清</h2>
+          <span class="bins-guide__line" aria-hidden="true"></span>
+          <span class="bins-guide__en">THE FOUR BINS</span>
+        </div>
+
+        <div class="bins-guide__grid">
+          <article class="guide-card guide-card--recyclable">
+            <span class="guide-card__num" aria-hidden="true">01</span>
+            <span class="guide-card__icon" aria-hidden="true">♻️</span>
+            <h3>可回收物</h3>
+            <p>塑料瓶 · 旧报纸 · 易拉罐</p>
+          </article>
+
+          <article class="guide-card guide-card--hazardous">
+            <span class="guide-card__num" aria-hidden="true">02</span>
+            <span class="guide-card__icon" aria-hidden="true">⚠️</span>
+            <h3>有害垃圾</h3>
+            <p>电池 · 药品 · 灯管</p>
+          </article>
+
+          <article class="guide-card guide-card--kitchen">
+            <span class="guide-card__num" aria-hidden="true">03</span>
+            <span class="guide-card__icon" aria-hidden="true">🍎</span>
+            <h3>厨余垃圾</h3>
+            <p>果皮 · 剩饭 · 菜叶</p>
+          </article>
+
+          <article class="guide-card guide-card--other">
+            <span class="guide-card__num" aria-hidden="true">04</span>
+            <span class="guide-card__icon" aria-hidden="true">🗑️</span>
+            <h3>其他垃圾</h3>
+            <p>纸巾 · 陶瓷 · 烟蒂</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 游戏页 ==================== -->
+    <section id="game-screen" class="screen" aria-labelledby="item-name">
+      <div class="game">
+        <!-- 得分与答题进度 -->
+        <div class="game-hud">
+          <div class="game-score">
+            <span class="game-score__label">当前得分</span>
+            <strong id="score" class="game-score__value" aria-live="polite">0</strong>
+          </div>
+          <div class="game-progress">
+            <div class="game-progress__top">
+              <span class="game-progress__label">答题进度</span>
+              <span id="progress-text" class="game-progress__text">第1题 / 共24题</span>
+            </div>
+            <div id="progress-bar" class="game-progress__bar" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">
+              <span id="progress-fill" class="game-progress__fill"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 当前垃圾 -->
+        <div class="play-card">
+          <span class="play-card__tape" aria-hidden="true"></span>
+          <p class="play-card__eyebrow">WHAT IS IT? · 请分类</p>
+          <div id="item-icon" class="play-item__icon" aria-hidden="true">🧴</div>
+          <h2 id="item-name" class="play-item__name">塑料瓶</h2>
+          <p class="play-card__hint">选择正确的垃圾桶，答对得 10 分</p>
+        </div>
+
+        <!-- 四个垃圾桶 -->
+        <div id="game-bins" class="game-bins">
+          <button class="game-bin game-bin--recyclable" type="button" data-category="recyclable">
+            <span class="game-bin__icon" aria-hidden="true">♻️</span>
+            <span class="game-bin__name">可回收物</span>
+            <span class="game-bin__desc">塑料 · 纸张 · 金属</span>
+          </button>
+          <button class="game-bin game-bin--hazardous" type="button" data-category="hazardous">
+            <span class="game-bin__icon" aria-hidden="true">⚠️</span>
+            <span class="game-bin__name">有害垃圾</span>
+            <span class="game-bin__desc">电池 · 药品 · 灯管</span>
+          </button>
+          <button class="game-bin game-bin--kitchen" type="button" data-category="kitchen">
+            <span class="game-bin__icon" aria-hidden="true">🍎</span>
+            <span class="game-bin__name">厨余垃圾</span>
+            <span class="game-bin__desc">果皮 · 剩饭 · 菜叶</span>
+          </button>
+          <button class="game-bin game-bin--other" type="button" data-category="other">
+            <span class="game-bin__icon" aria-hidden="true">🗑️</span>
+            <span class="game-bin__name">其他垃圾</span>
+            <span class="game-bin__desc">纸巾 · 陶瓷 · 烟蒂</span>
+          </button>
+        </div>
+        <p class="game-note">答错也没关系，系统会告诉你正确答案和知识点。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 结算页 ==================== -->
+    <section id="result-screen" class="screen" aria-labelledby="result-title">
+      <div class="result">
+        <div id="result-card" class="result-card">
+          <!-- 绿色渐变成绩展示区 -->
+          <div class="result-hero">
+            <span class="result-deco result-deco--leaf-1" aria-hidden="true">🍃</span>
+            <span class="result-deco result-deco--leaf-2" aria-hidden="true">🌿</span>
+            <span class="result-deco result-deco--star-1" aria-hidden="true">✦</span>
+            <span class="result-deco result-deco--star-2" aria-hidden="true">✦</span>
+
+            <p class="result-complete">恭喜你完成挑战！</p>
+            <span id="result-medal" class="result-medal" aria-hidden="true">🏆</span>
+            <p class="result-hero__label">FINAL SCORE · 最终得分</p>
+
+            <div class="result-score">
+              <span id="final-score" class="result-score__value">0</span>
+              <span class="result-score__unit">分 <small>/ <span id="max-score">150</span></small></span>
+            </div>
+
+            <div class="result-stars" aria-hidden="true">
+              <span>★</span><span>★</span><span>★</span>
+            </div>
+          </div>
+
+          <!-- 白色内容区 -->
+          <div class="result-body">
+            <p class="result-eyebrow">YOUR ECO RATING · 本次评价</p>
+            <h2 id="result-title" class="result-title">环保分类达人</h2>
+            <p id="result-desc" class="result-desc">你的分类知识非常扎实，地球为你点赞！</p>
+
+            <div class="result-stats">
+              <div class="result-stat">
+                <strong id="total-count">15</strong>
+                <span>总题数</span>
+              </div>
+              <div class="result-stat">
+                <strong id="correct-count">0</strong>
+                <span>答对题数</span>
+              </div>
+              <div class="result-stat">
+                <strong id="wrong-count">0</strong>
+                <span>答错题数</span>
+              </div>
+              <div class="result-stat">
+                <strong id="accuracy">0%</strong>
+                <span>答题正确率</span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button id="restart-btn" class="btn-start result-actions__primary" type="button">
+                再玩一次
+                <span class="btn-start__arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="result-actions__secondary">
+                <button id="result-home-btn" class="btn-home" type="button">返回首页</button>
+                <button id="knowledge-btn" class="btn-home btn-knowledge" type="button">
+                  <span aria-hidden="true">🌿</span>查看环保知识
+                </button>
+              </div>
+            </div>
+
+            <p class="result-note">每一次分类，都是给地球的一份小小礼物。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 环保知识页 ==================== -->
+    <section id="knowledge-screen" class="screen kb-page" aria-labelledby="kb-title">
+      <!-- 页面标题与简介 -->
+      <div class="kb-hero">
+        <div class="kb-hero__text">
+          <p class="kicker"><span>GREEN KNOWLEDGE</span><i aria-hidden="true"></i>四色分类知识手册</p>
+
+          <h1 id="kb-title" class="kb-title">
+            垃圾分类
+            <span class="kb-title__accent">环保知识</span>
+          </h1>
+
+          <p class="kb-hero__desc">
+            一次正确的投放，能让塑料瓶变成新衣服、让厨余变成肥料。<br>
+            分类做对了，垃圾才会变成<strong>资源</strong>。
+          </p>
+
+          <div class="kb-hero__stats">
+            <div class="kb-stat">
+              <strong>4</strong>
+              <span>类垃圾</span>
+            </div>
+            <i aria-hidden="true"></i>
+            <div class="kb-stat">
+              <strong>24</strong>
+              <span>个实例</span>
+            </div>
+            <i aria-hidden="true"></i>
+            <div class="kb-stat">
+              <strong>6</strong>
+              <span>条环保贴士</span>
+            </div>
+          </div>
+
+          <p class="kb-hero__note">
+            <span aria-hidden="true">ⓘ</span>
+            各地分类标准存在差异，实际投放请以当地最新规定为准。
+          </p>
+        </div>
+
+        <div class="kb-hero__art" aria-hidden="true">
+          <svg class="kb-bins-art" viewBox="0 0 440 372" role="img" aria-label="四色垃圾桶插画">
+            <circle cx="220" cy="184" r="150" class="art-ring" />
+            <circle cx="220" cy="184" r="112" class="art-ring art-ring--inner" />
+            <path class="art-leaf" d="M54 300c14-30 40-44 66-42-4 28-26 48-58 50-6 1-9-2-8-8z" />
+            <path class="art-leaf art-leaf--2" d="M392 74c-14 24-38 34-60 32 4-24 24-40 52-42 6-1 9 4 8 10z" />
+
+            <g class="art-bin">
+              <rect x="47" y="52" width="130" height="20" rx="7" class="art-lid" />
+              <rect x="57" y="38" width="110" height="16" rx="7" fill="#2f6a91" />
+              <rect x="53" y="70" width="118" height="92" rx="12" fill="#2f6a91" />
+              <rect x="53" y="70" width="118" height="92" rx="12" class="art-body-line" />
+              <text x="112" y="128" text-anchor="middle" font-size="34" fill="#fffdf2">♻</text>
+              <text x="112" y="190" text-anchor="middle" class="art-label">可回收物</text>
+            </g>
+
+            <g class="art-bin">
+              <rect x="263" y="52" width="130" height="20" rx="7" class="art-lid" />
+              <rect x="273" y="38" width="110" height="16" rx="7" fill="#a94339" />
+              <rect x="269" y="70" width="118" height="92" rx="12" fill="#a94339" />
+              <rect x="269" y="70" width="118" height="92" rx="12" class="art-body-line" />
+              <text x="328" y="128" text-anchor="middle" font-size="30" fill="#fffdf2" font-weight="700">!</text>
+              <text x="328" y="190" text-anchor="middle" class="art-label">有害垃圾</text>
+            </g>
+
+            <g class="art-bin">
+              <rect x="47" y="214" width="130" height="20" rx="7" class="art-lid" />
+              <rect x="57" y="200" width="110" height="16" rx="7" fill="#3d7644" />
+              <rect x="53" y="232" width="118" height="92" rx="12" fill="#3d7644" />
+              <rect x="53" y="232" width="118" height="92" rx="12" class="art-body-line" />
+              <text x="112" y="290" text-anchor="middle" font-size="30" fill="#fffdf2">✿</text>
+              <text x="112" y="352" text-anchor="middle" class="art-label">厨余垃圾</text>
+            </g>
+
+            <g class="art-bin">
+              <rect x="263" y="214" width="130" height="20" rx="7" class="art-lid" />
+              <rect x="273" y="200" width="110" height="16" rx="7" fill="#57594f" />
+              <rect x="269" y="232" width="118" height="92" rx="12" fill="#57594f" />
+              <rect x="269" y="232" width="118" height="92" rx="12" class="art-body-line" />
+              <text x="328" y="290" text-anchor="middle" font-size="28" fill="#fffdf2">▤</text>
+              <text x="328" y="352" text-anchor="middle" class="art-label">其他垃圾</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 分类快捷导航 -->
+      <nav class="kb-jump" aria-label="知识分类导航">
+        <span class="kb-jump__label">快速定位</span>
+        <a class="kb-jump__chip kb-jump__chip--recyclable" href="#recyclable">可回收物</a>
+        <a class="kb-jump__chip kb-jump__chip--hazardous" href="#hazardous">有害垃圾</a>
+        <a class="kb-jump__chip kb-jump__chip--kitchen" href="#kitchen">厨余垃圾</a>
+        <a class="kb-jump__chip kb-jump__chip--other" href="#other">其他垃圾</a>
+      </nav>
+
+      <!-- 可回收物 -->
+      <section id="recyclable" class="kb-section kb-section--recyclable" aria-labelledby="recyclable-title">
+        <div class="kb-section__head">
+          <span class="kb-section__num" aria-hidden="true">01</span>
+          <div class="kb-section__title-wrap">
+            <h2 id="recyclable-title">可回收物知识</h2>
+            <p>适宜回收、可循环利用的废弃物，对应<span class="kb-bin-dot kb-bin-dot--recyclable"></span>蓝色垃圾桶。</p>
+          </div>
+          <span class="kb-section__count">6 个实例</span>
+        </div>
+
+        <div class="kb-grid">
+          <button class="kb-card" type="button" data-cat="可回收物"
+            data-tip="塑料瓶盖多为 PE 或 PP 材质，多数地区可与瓶身一起投放；若当地要求分开，按当地指引处理。">
+            <span class="kb-card__icon" aria-hidden="true">🧴</span>
+            <span class="kb-card__name">塑料瓶</span>
+            <span class="kb-card__tag">可回收物</span>
+            <span class="kb-card__reason">PET 塑料可再生为再生纤维和塑料制品，回收价值高。</span>
+            <span class="kb-card__handle"><b>处理</b>倒空残余液体，压扁后投放，瓶盖可一起投。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="可回收物"
+            data-tip="淋湿、油污的纸类纤维受损，难以再制浆，请保持干燥清洁。">
+            <span class="kb-card__icon" aria-hidden="true">📰</span>
+            <span class="kb-card__name">旧报纸</span>
+            <span class="kb-card__tag">可回收物</span>
+            <span class="kb-card__reason">干燥纸类的纤维长，可再次制浆造纸。</span>
+            <span class="kb-card__handle"><b>处理</b>保持干燥，捆扎或装袋，避免混入厨余。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="可回收物"
+            data-tip="铝罐回收再铸的能耗仅为原生铝的一小部分，是回收价值最高的品类之一。">
+            <span class="kb-card__icon" aria-hidden="true">🥫</span>
+            <span class="kb-card__name">易拉罐</span>
+            <span class="kb-card__tag">可回收物</span>
+            <span class="kb-card__reason">铝、铁等金属可回炉重铸，循环利用率高。</span>
+            <span class="kb-card__handle"><b>处理</b>倒空内容物，简单冲洗，压扁更省空间。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="可回收物"
+            data-tip="胶带、快递单属于其他垃圾，撕不干净的少量残留一般不影响纸箱回收。">
+            <span class="kb-card__icon" aria-hidden="true">📦</span>
+            <span class="kb-card__name">快递纸箱</span>
+            <span class="kb-card__tag">可回收物</span>
+            <span class="kb-card__reason">瓦楞纸板纤维长，可多次回收再利用。</span>
+            <span class="kb-card__handle"><b>处理</b>撕掉胶带和面单，拆开压平，保持干燥。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="可回收物"
+            data-tip="碎玻璃、镜子、钢化玻璃多按其他垃圾处理，且须包好防割伤，具体以当地规定为准。">
+            <span class="kb-card__icon" aria-hidden="true">🍾</span>
+            <span class="kb-card__name">玻璃瓶</span>
+            <span class="kb-card__tag">可回收物</span>
+            <span class="kb-card__reason">玻璃可反复熔融再造，几乎不损耗材质。</span>
+            <span class="kb-card__handle"><b>处理</b>清空洗净，轻放避免破碎；碎玻璃包好另投。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="可回收物"
+            data-tip="内衣裤、鞋袜等贴身或破损严重的织物，多数地区按其他垃圾投放。">
+            <span class="kb-card__icon" aria-hidden="true">👕</span>
+            <span class="kb-card__name">旧衣物</span>
+            <span class="kb-card__tag">可回收物</span>
+            <span class="kb-card__reason">清洁纺织物可再生纤维，也可捐赠继续使用。</span>
+            <span class="kb-card__handle"><b>处理</b>洗净晾干装袋，投旧衣回收箱或回收点。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 有害垃圾 -->
+      <section id="hazardous" class="kb-section kb-section--hazardous" aria-labelledby="hazardous-title">
+        <div class="kb-section__head">
+          <span class="kb-section__num" aria-hidden="true">02</span>
+          <div class="kb-section__title-wrap">
+            <h2 id="hazardous-title">有害垃圾知识</h2>
+            <p>对人体健康或环境有直接、潜在危害的废弃物，对应<span class="kb-bin-dot kb-bin-dot--hazardous"></span>红色垃圾桶。</p>
+          </div>
+          <span class="kb-section__count">6 个实例</span>
+        </div>
+
+        <div class="kb-grid">
+          <button class="kb-card" type="button" data-cat="有害垃圾"
+            data-tip="普通碱性干电池目前多为低汞无汞产品，部分城市按其他垃圾投放，请以当地规定为准；充电电池、纽扣电池按有害垃圾。">
+            <span class="kb-card__icon" aria-hidden="true">🔋</span>
+            <span class="kb-card__name">废电池</span>
+            <span class="kb-card__tag">有害垃圾</span>
+            <span class="kb-card__reason">充电电池、纽扣电池含重金属，会污染土壤和水体。</span>
+            <span class="kb-card__handle"><b>处理</b>单独收集，投有害垃圾桶或社区回收点。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="有害垃圾"
+            data-tip="不要拆开药片、不要冲入下水道，连包装一起投放可避免药物成分进入水土。">
+            <span class="kb-card__icon" aria-hidden="true">💊</span>
+            <span class="kb-card__name">过期药品</span>
+            <span class="kb-card__tag">有害垃圾</span>
+            <span class="kb-card__reason">药物成分进入土壤和水体会造成污染。</span>
+            <span class="kb-card__handle"><b>处理</b>连同包装单独投放，不拆散、不冲入下水道。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="有害垃圾"
+            data-tip="若温度计破碎，请立即开窗通风，不要用手直接接触汞珠，并按当地应急指引处理。">
+            <span class="kb-card__icon" aria-hidden="true">🌡️</span>
+            <span class="kb-card__name">水银温度计</span>
+            <span class="kb-card__tag">有害垃圾</span>
+            <span class="kb-card__reason">内含汞，破碎后汞蒸气有毒。</span>
+            <span class="kb-card__handle"><b>处理</b>不要摔碎，整支投放；破碎须通风并谨慎收集。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="有害垃圾"
+            data-tip="灯管易碎，建议保留原包装或用厚纸包裹，避免在投放过程中破损。">
+            <span class="kb-card__icon" aria-hidden="true">💡</span>
+            <span class="kb-card__name">废荧光灯管</span>
+            <span class="kb-card__tag">有害垃圾</span>
+            <span class="kb-card__reason">灯管内含少量汞，随意破碎会释放有害物质。</span>
+            <span class="kb-card__handle"><b>处理</b>轻拿轻放、整支投放，避免破碎。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="有害垃圾"
+            data-tip="残留油漆属于有害化学品，切勿倒入下水道或混入厨余，会严重污染水体。">
+            <span class="kb-card__icon" aria-hidden="true">🎨</span>
+            <span class="kb-card__name">废油漆桶</span>
+            <span class="kb-card__tag">有害垃圾</span>
+            <span class="kb-card__reason">残留油漆含挥发性有害物质，污染水土。</span>
+            <span class="kb-card__handle"><b>处理</b>盖紧桶盖单独投放，不要倒入下水道。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="有害垃圾"
+            data-tip="农药瓶、杀虫剂罐即使空置也可能有残留，不要挤压或钻孔，以免泄漏。">
+            <span class="kb-card__icon" aria-hidden="true">🧪</span>
+            <span class="kb-card__name">杀虫剂罐</span>
+            <span class="kb-card__tag">有害垃圾</span>
+            <span class="kb-card__reason">残留农药、杀虫剂有毒有害，不可随意丢弃。</span>
+            <span class="kb-card__handle"><b>处理</b>用完后盖紧，单独投放，不要挤压钻孔。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 厨余垃圾 -->
+      <section id="kitchen" class="kb-section kb-section--kitchen" aria-labelledby="kitchen-title">
+        <div class="kb-section__head">
+          <span class="kb-section__num" aria-hidden="true">03</span>
+          <div class="kb-section__title-wrap">
+            <h2 id="kitchen-title">厨余垃圾知识</h2>
+            <p>易腐烂、含有机质的生活垃圾，对应<span class="kb-bin-dot kb-bin-dot--kitchen"></span>绿色垃圾桶。</p>
+          </div>
+          <span class="kb-section__count">6 个实例</span>
+        </div>
+
+        <div class="kb-grid">
+          <button class="kb-card" type="button" data-cat="厨余垃圾"
+            data-tip="果皮上的贴纸、包装袋属于其他垃圾，投放前请取下，避免影响后端堆肥。">
+            <span class="kb-card__icon" aria-hidden="true">🍌</span>
+            <span class="kb-card__name">香蕉皮</span>
+            <span class="kb-card__tag">厨余垃圾</span>
+            <span class="kb-card__reason">果皮易腐烂，可经处理制成有机肥料。</span>
+            <span class="kb-card__handle"><b>处理</b>取下贴纸，沥干水分后投放。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="厨余垃圾"
+            data-tip="打包盒、塑料袋、大骨头都不属于厨余，请提前挑出，避免污染整桶厨余。">
+            <span class="kb-card__icon" aria-hidden="true">🍚</span>
+            <span class="kb-card__name">剩饭剩菜</span>
+            <span class="kb-card__tag">厨余垃圾</span>
+            <span class="kb-card__reason">易腐有机物，适合厌氧发酵、堆肥等资源化处理。</span>
+            <span class="kb-card__handle"><b>处理</b>沥干汤水，挑出塑料、骨头等杂物后投放。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="厨余垃圾"
+            data-tip="厨余垃圾含水率高，沥干能减少滴漏、异味，也让收运更轻松。">
+            <span class="kb-card__icon" aria-hidden="true">🍉</span>
+            <span class="kb-card__name">西瓜皮</span>
+            <span class="kb-card__tag">厨余垃圾</span>
+            <span class="kb-card__reason">含水率高、易腐烂，属于典型厨余垃圾。</span>
+            <span class="kb-card__handle"><b>处理</b>切小块沥水后投放，装袋防滴漏。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="厨余垃圾"
+            data-tip="捆绑蔬菜的胶带、扎带、泡沫网套属于其他垃圾，请先拆除再投放。">
+            <span class="kb-card__icon" aria-hidden="true">🥬</span>
+            <span class="kb-card__name">菜叶菜根</span>
+            <span class="kb-card__tag">厨余垃圾</span>
+            <span class="kb-card__reason">蔬菜残余是易腐的有机质，可堆肥利用。</span>
+            <span class="kb-card__handle"><b>处理</b>去掉胶带、网套和包装袋，沥干后投放。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="厨余垃圾"
+            data-tip="茶包若为无纺布、尼龙材质，外袋属于其他垃圾；纸质茶包可按当地规定处理。">
+            <span class="kb-card__icon" aria-hidden="true">🍵</span>
+            <span class="kb-card__name">茶叶渣</span>
+            <span class="kb-card__tag">厨余垃圾</span>
+            <span class="kb-card__reason">茶渣可堆肥，是易腐的植物性残余。</span>
+            <span class="kb-card__handle"><b>处理</b>沥干水分，茶包外袋按材质另行投放。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="厨余垃圾"
+            data-tip="蛋壳沥干后可直接投放，不必碾碎；蛋托若为纸浆材质，清洁干燥后属可回收物。">
+            <span class="kb-card__icon" aria-hidden="true">🥚</span>
+            <span class="kb-card__name">鸡蛋壳</span>
+            <span class="kb-card__tag">厨余垃圾</span>
+            <span class="kb-card__reason">蛋壳易腐，可参与堆肥、补充土壤矿物质。</span>
+            <span class="kb-card__handle"><b>处理</b>沥干后直接投放，无需粉碎。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 其他垃圾 -->
+      <section id="other" class="kb-section kb-section--other" aria-labelledby="other-title">
+        <div class="kb-section__head">
+          <span class="kb-section__num" aria-hidden="true">04</span>
+          <div class="kb-section__title-wrap">
+            <h2 id="other-title">其他垃圾知识</h2>
+            <p>除以上三类之外、难以回收利用的生活垃圾，对应<span class="kb-bin-dot kb-bin-dot--other"></span>灰色垃圾桶。</p>
+          </div>
+          <span class="kb-section__count">6 个实例</span>
+        </div>
+
+        <div class="kb-grid">
+          <button class="kb-card" type="button" data-cat="其他垃圾"
+            data-tip="纸巾遇水即溶、纤维极短，无法再制浆，因此不属于可回收纸类。">
+            <span class="kb-card__icon" aria-hidden="true">🧻</span>
+            <span class="kb-card__name">卫生纸</span>
+            <span class="kb-card__tag">其他垃圾</span>
+            <span class="kb-card__reason">纤维短、遇水溶解，不具备回收价值。</span>
+            <span class="kb-card__handle"><b>处理</b>装袋投放，避免一次大量冲入马桶。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="其他垃圾"
+            data-tip="碎瓷片边缘锋利，务必用厚纸或硬盒包裹并标注，防止划伤收运人员。">
+            <span class="kb-card__icon" aria-hidden="true">🥣</span>
+            <span class="kb-card__name">陶瓷碎片</span>
+            <span class="kb-card__tag">其他垃圾</span>
+            <span class="kb-card__reason">陶瓷熔点高，无法与玻璃一起熔融回收。</span>
+            <span class="kb-card__handle"><b>处理</b>用厚纸包裹防割伤，再装袋投放。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="其他垃圾"
+            data-tip="鸡骨、鱼骨等细小骨头较易破碎，多数地区可按厨余投放，具体以当地规定为准。">
+            <span class="kb-card__icon" aria-hidden="true">🦴</span>
+            <span class="kb-card__name">大骨头</span>
+            <span class="kb-card__tag">其他垃圾</span>
+            <span class="kb-card__reason">质地坚硬、难降解，容易损坏厨余处理设备。</span>
+            <span class="kb-card__handle"><b>处理</b>单独投放；细小骨头按当地规定分类。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="其他垃圾"
+            data-tip="烟蒂必须完全熄灭后再投放，未熄灭的烟头是垃圾收运环节的常见火源。">
+            <span class="kb-card__icon" aria-hidden="true">🚬</span>
+            <span class="kb-card__name">烟蒂</span>
+            <span class="kb-card__tag">其他垃圾</span>
+            <span class="kb-card__reason">滤嘴为醋酸纤维，难自然降解。</span>
+            <span class="kb-card__handle"><b>处理</b>完全熄灭后装袋投放，防止火灾。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="其他垃圾"
+            data-tip="用过的口罩不要随意丢弃，对折扎紧后装袋投放，既卫生也减少环境污染。">
+            <span class="kb-card__icon" aria-hidden="true">😷</span>
+            <span class="kb-card__name">一次性口罩</span>
+            <span class="kb-card__tag">其他垃圾</span>
+            <span class="kb-card__reason">多层复合材质难分离，不具备回收价值。</span>
+            <span class="kb-card__handle"><b>处理</b>对折扎紧、装袋投放，不要随意丢弃。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+
+          <button class="kb-card" type="button" data-cat="其他垃圾"
+            data-tip="尿不湿含高分子吸水材料与多种复合材料，无法回收，也不可冲入马桶。">
+            <span class="kb-card__icon" aria-hidden="true">🧷</span>
+            <span class="kb-card__name">尿不湿</span>
+            <span class="kb-card__tag">其他垃圾</span>
+            <span class="kb-card__reason">复合材料难以分离，属于不可回收的生活垃圾。</span>
+            <span class="kb-card__handle"><b>处理</b>卷好装袋、扎紧袋口后再投放。</span>
+            <span class="kb-card__more">查看详情 <i aria-hidden="true">→</i></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 常见垃圾分类小知识 -->
+      <section class="kb-faq" aria-labelledby="faq-title">
+        <div class="kb-block-head">
+          <div>
+            <h2 id="faq-title">常见垃圾分类小知识</h2>
+            <p>容易拿不准的六种情况，先看这里再投放。</p>
+          </div>
+          <span class="kb-block-head__en">QUICK ANSWERS</span>
+        </div>
+
+        <div class="kb-faq__list">
+          <article class="kb-faq__item">
+            <h3><span aria-hidden="true">Q</span>塑料瓶盖要和瓶身分开投放吗？</h3>
+            <p>多数地区可以一起投可回收物。瓶盖多与瓶身同样可回收，拧紧后共同投放即可；如当地另有要求，按当地指引执行。</p>
+          </article>
+          <article class="kb-faq__item">
+            <h3><span aria-hidden="true">Q</span>沾满油污的外卖餐盒算什么？</h3>
+            <p>难以清理干净的纸餐盒、塑料餐盒通常按其他垃圾投放；冲洗干净的塑料餐盒可投可回收物。不确定时算其他垃圾更稳妥。</p>
+          </article>
+          <article class="kb-faq__item">
+            <h3><span aria-hidden="true">Q</span>大骨头为什么不算厨余垃圾？</h3>
+            <p>大骨头质地坚硬，厨余处理设备难以破碎，且不易腐烂，因此按其他垃圾投放；鸡骨、鱼骨等细小骨头多数地区可投厨余。</p>
+          </article>
+          <article class="kb-faq__item">
+            <h3><span aria-hidden="true">Q</span>收快递的泡沫箱属于哪一类？</h3>
+            <p>干净完整的泡沫箱多数地区按可回收物投放；破碎散落的泡沫碎片难以回收，通常按其他垃圾处理。</p>
+          </article>
+          <article class="kb-faq__item">
+            <h3><span aria-hidden="true">Q</span>用过的纸巾能回收吗？</h3>
+            <p>不能。纸巾遇水即溶、纤维极短，无法再制浆，属于其他垃圾，请不要投入可回收物桶。</p>
+          </article>
+          <article class="kb-faq__item">
+            <h3><span aria-hidden="true">Q</span>摔碎的玻璃杯怎么投放？</h3>
+            <p>普通玻璃瓶可回收；镜子、钢化玻璃、陶瓷制品多数地区按其他垃圾。破碎后请用厚纸包好、标注清楚再投放。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 环保小贴士 -->
+      <section class="kb-tips" aria-labelledby="tips-title">
+        <div class="kb-block-head">
+          <div>
+            <h2 id="tips-title">环保小贴士</h2>
+            <p>分类是最后一步，减少产生才是第一步。</p>
+          </div>
+          <span class="kb-block-head__en">LITTLE TIPS</span>
+        </div>
+
+        <ol class="kb-tips__list">
+          <li>
+            <span class="kb-tips__num">01</span>
+            <div>
+              <h3>减量优先</h3>
+              <p>自带水杯、购物袋，少用一次性餐具，从源头少产生垃圾。</p>
+            </div>
+          </li>
+          <li>
+            <span class="kb-tips__num">02</span>
+            <div>
+              <h3>光盘行动</h3>
+              <p>按需点餐、剩菜打包，厨余垃圾会明显减少。</p>
+            </div>
+          </li>
+          <li>
+            <span class="kb-tips__num">03</span>
+            <div>
+              <h3>旧物新生</h3>
+              <p>书籍、衣物、玩具先捐赠或二手流转，再考虑丢弃。</p>
+            </div>
+          </li>
+          <li>
+            <span class="kb-tips__num">04</span>
+            <div>
+              <h3>干湿分开</h3>
+              <p>厨余沥干水分，避免汤汁污染纸张、塑料等可回收物。</p>
+            </div>
+          </li>
+          <li>
+            <span class="kb-tips__num">05</span>
+            <div>
+              <h3>认准四色桶</h3>
+              <p>投放前看一眼桶身标识，不确定就查当地分类指南。</p>
+            </div>
+          </li>
+          <li>
+            <span class="kb-tips__num">06</span>
+            <div>
+              <h3>带动身边人</h3>
+              <p>和家人一起整理一次厨房垃圾桶，比讲十遍道理更有效。</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 返回与开始 -->
+      <section class="kb-cta" aria-labelledby="kb-cta-title">
+        <span class="kb-cta__tape" aria-hidden="true"></span>
+        <p class="kb-cta__eyebrow">READY TO SORT? · 学完就练</p>
+        <h2 id="kb-cta-title">知识看完了，来实战一次</h2>
+        <p class="kb-cta__desc">15 道题，检验你对四色分类的掌握程度。</p>
+        <div class="kb-cta__actions">
+          <button id="kb-start-btn" class="kb-btn-start" type="button">
+            <span>开始游戏</span>
+            <span class="kb-btn-start__arrow" aria-hidden="true">→</span>
+          </button>
+          <button id="kb-home-btn" class="kb-btn-home" type="button">返回首页</button>
+        </div>
+      </section>
+
+      <footer class="kb-foot">
+        <p class="kb-foot__note">
+          <span aria-hidden="true">ⓘ</span>
+          本页依据常见的四分类标准整理，各地执行细则（如部分电池、玻璃、泡沫、骨头的归属）可能不同，请以当地最新规定为准。
+        </p>
+        <p class="kb-foot__sign">垃圾分类小能手 · 每一次分类，都是给地球的一份小小礼物 ♻</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 答题反馈弹层 -->
+  <div id="feedback" class="feedback" aria-hidden="true" hidden>
+    <div class="feedback__backdrop"></div>
+    <div class="feedback__card" role="alertdialog" aria-modal="true" aria-labelledby="feedback-title">
+      <div id="feedback-icon" class="feedback__icon" aria-hidden="true">✅</div>
+      <p id="feedback-eyebrow" class="feedback__eyebrow">RESULT · 回答正确</p>
+      <h3 id="feedback-title" class="feedback__title">分类正确，+10 分</h3>
+      <p id="feedback-desc" class="feedback__desc">「塑料瓶」属于「可回收物」。</p>
+
+      <div class="feedback__tip">
+        <span class="feedback__tip-icon" aria-hidden="true">💡</span>
+        <p id="feedback-tip" class="feedback__tip-text">干净的塑料瓶属于可回收物，投放前请倒空并压扁。</p>
+      </div>
+
+      <button id="next-btn" class="btn-next" type="button">继续下一题</button>
+      <p id="feedback-auto" class="feedback__auto" hidden>即将自动进入结算…</p>
+    </div>
+  </div>
+
+  <!-- 知识详情弹层 -->
+  <div id="kb-detail" class="kb-modal" aria-hidden="true" hidden>
+    <div class="kb-modal__backdrop"></div>
+    <div class="kb-modal__card" role="dialog" aria-modal="true" aria-labelledby="kb-modal-name">
+      <button id="kb-modal-close" class="kb-modal__close" type="button" aria-label="关闭详情">✕</button>
+      <div id="kb-modal-icon" class="kb-modal__icon" aria-hidden="true">🧴</div>
+      <p id="kb-modal-cat" class="kb-modal__cat">可回收物</p>
+      <h2 id="kb-modal-name" class="kb-modal__name">塑料瓶</h2>
+
+      <dl class="kb-modal__info">
+        <div>
+          <dt>分类原因</dt>
+          <dd id="kb-modal-reason">PET 塑料可再生为再生纤维和塑料制品，回收价值高。</dd>
+        </div>
+        <div>
+          <dt>正确处理</dt>
+          <dd id="kb-modal-handle">倒空残余液体，压扁后投放，瓶盖可一起投。</dd>
+        </div>
+        <div>
+          <dt>小提醒</dt>
+          <dd id="kb-modal-tip">塑料瓶盖多为 PE 或 PP 材质，多数地区可与瓶身一起投放。</dd>
+        </div>
+      </dl>
+
+      <p class="kb-modal__foot">各地标准可能不同，以当地规定为准。</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="knowledge.js"></script>
+</body>
+</html>

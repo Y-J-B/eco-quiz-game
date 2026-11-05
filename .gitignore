@@ -1,0 +1,4 @@
+.trae-html-share-packages/
+*.zip
+__pycache__/
+*.pyc
