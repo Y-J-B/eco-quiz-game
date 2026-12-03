@@ -12,7 +12,7 @@
 
 | 文件 | 说明 |
 |---|---|
-| `index.html` | **成品**，自包含单文件（约 1.07 MB），双击即用 |
+| `index.html` | **成品**，自包含单文件（约 1.05 MB），双击即用 |
 | `src/` | React + TypeScript 源码，`src/posters.ts` 是内联的视频首帧 |
 | `dev.html` | Vite 构建入口 |
 | `inline.mjs` | 构建后把产物内联回 `index.html` |
